@@ -1,0 +1,6 @@
+{
+  "name": "check vibecode",
+  "description": "Enter any website URL to inspect its HTML structure, CSS patterns, and stack signals to estimate whether it is human-coded, AI-generated, or both.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

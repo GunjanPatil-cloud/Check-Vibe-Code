@@ -1,0 +1,417 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Check vibecode — Is it coded by a Human, AI, or both?</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'surface': '#FAFAFA',
+            'surface-container': '#FFFFFF',
+            'surface-container-low': '#F4F4F5',
+            'surface-container-high': '#EFEFEF',
+            'on-surface': '#111111',
+            'on-surface-variant': '#52525B',
+            'primary': '#111111',
+            'on-primary': '#FFFFFF',
+            'outline': '#D4D4D8',
+            'outline-variant': '#E4E4E7',
+            'accent': '#111111',
+            'tertiary': '#0F766E',
+            'error': '#B91C1C',
+          },
+          borderRadius: {
+            'sm': '6px',
+            'DEFAULT': '10px',
+            'md': '12px',
+            'lg': '16px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section': '72px',
+            'page-margin': '32px',
+          },
+          fontFamily: {
+            'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'mono': ['"JetBrains Mono"', 'monospace'],
+            'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          fontSize: {
+            'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-1.2px', fontWeight: '700' }],
+            'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.8px', fontWeight: '700' }],
+            'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.4px', fontWeight: '600' }],
+            'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+            'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+            'mono-md': ['14px', { lineHeight: '22px', letterSpacing: '-0.2px', fontWeight: '400' }],
+            'mono-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+          },
+          transitionDuration: {
+            'state-change': '120ms',
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Minimal Top Bar -->
+    <header class="w-full">
+      <div class="max-w-4xl mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-md">
+        <a href="#top" class="inline-flex items-center gap-gutter-sm text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent rounded-sm">
+          <span class="material-symbols-outlined text-title-lg text-on-surface" aria-hidden="true">code</span>
+          <span data-design-text-token="title-md" class="font-title text-title-md tracking-tight">check vibecode</span>
+        </a>
+
+        <nav aria-label="Primary utilities" class="flex items-center gap-gutter-xs">
+          <button id="share-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Share this tool" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-on-surface-variant transition-colors duration-state-change hover:bg-surface-container-low hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">ios_share</span>
+          </button>
+
+          <button id="bookmark-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Bookmark this tool" aria-pressed="false" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-on-surface-variant transition-colors duration-state-change hover:bg-surface-container-low hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+            <span id="bookmark-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">bookmark</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="top" class="flex-1 flex flex-col justify-center max-w-4xl w-full mx-auto px-page-margin py-section gap-section">
+
+      <!-- Minimal Hero Section -->
+      <section aria-labelledby="hero-heading" class="flex flex-col items-center text-center gap-gutter-lg">
+
+        <div class="flex flex-col items-center gap-gutter-md max-w-2xl">
+          <h1 id="hero-heading" data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">Is it coded by a human, AI, or both?</h1>
+
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-xl text-pretty">Enter any website URL to check its structure, CSS patterns, and stack signals in seconds.</p>
+        </div>
+
+        <!-- Clean Single-Row URL Input + Analyze CTA -->
+        <form id="analyzer-form" class="w-full max-w-xl flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm pt-gutter-xs" novalidate>
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex-1 flex flex-col text-left">
+            <span data-design-text-token="label-sm" class="sr-only font-mono text-label-sm">Enter a website URL</span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined absolute left-gutter-md text-title-lg text-on-surface-variant pointer-events-none">language</span>
+              <input id="url-input" type="url" placeholder="Enter a website URL..." inputmode="url" autocomplete="url" class="w-full pl-11 pr-gutter-md py-3 rounded-md bg-surface-container border border-outline-variant font-mono text-mono-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change">
+            </div>
+          </label>
+
+          <button id="analyze-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-md bg-primary text-on-primary font-label text-label-lg transition-opacity duration-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent active:scale-[0.99] shrink-0">
+            <span data-design-text-token="label-lg">Analyze</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </button>
+        </form>
+
+        <!-- Validation Error Message -->
+        <p id="url-error" role="alert" hidden class="font-mono text-mono-sm text-error">
+          Please enter a valid domain or URL (for example, linear.app).
+        </p>
+
+        <!-- Minimal Quick-Try Links -->
+        <div class="flex flex-wrap items-center justify-center gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface-variant">Try:</span>
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" data-sample-url="linear.app" class="sample-chip px-2.5 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-mono text-label-sm transition-colors duration-state-change hover:bg-surface-container-high hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+            <span data-design-text-token="label-sm">linear.app</span>
+          </button>
+
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" data-sample-url="v0.dev" class="sample-chip px-2.5 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-mono text-label-sm transition-colors duration-state-change hover:bg-surface-container-high hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+            <span data-design-text-token="label-sm">v0.dev</span>
+          </button>
+
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" data-sample-url="stripe.com" class="sample-chip px-2.5 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-mono text-label-sm transition-colors duration-state-change hover:bg-surface-container-high hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+            <span data-design-text-token="label-sm">stripe.com</span>
+          </button>
+
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" data-sample-url="promptcraft.studio" class="sample-chip px-2.5 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-mono text-label-sm transition-colors duration-state-change hover:bg-surface-container-high hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+            <span data-design-text-token="label-sm">promptcraft.studio</span>
+          </button>
+        </div>
+
+        <!-- Inline Verdict Card (Hidden until triggered) -->
+        <article id="verdict-card" hidden data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full max-w-xl mt-gutter-sm p-gutter-lg rounded-md bg-surface-container border border-outline-variant flex flex-col gap-gutter-md text-left">
+          <header class="flex flex-wrap items-center justify-between gap-gutter-md border-b border-outline-variant pb-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-mono text-label-sm text-on-surface-variant">Analyzed Domain</span>
+              <h2 id="verdict-domain" data-design-text-token="title-lg" class="font-mono text-title-lg text-on-surface">stripe.com</h2>
+            </div>
+            <span id="verdict-badge" class="inline-flex items-center px-3 py-1 rounded-full bg-surface-container-low border border-outline-variant font-mono text-label-sm text-on-surface tabular-nums">
+              8% Human-Crafted
+            </span>
+          </header>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <p id="verdict-summary" data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+              Custom WebGL shaders, bespoke CSS architecture, and hand-authored interactive illustrations.
+            </p>
+            <ul id="verdict-signals" class="flex flex-col gap-gutter-xs font-mono text-mono-sm text-on-surface-variant">
+              <li>+ Custom SVG geometry and non-standard easing curves</li>
+              <li>+ Distinct typographic scale outside default utility presets</li>
+            </ul>
+          </div>
+
+          <footer class="flex items-center justify-between pt-gutter-xs">
+            <span id="verdict-timing" class="font-mono text-label-sm text-on-surface-variant tabular-nums">Scanned in 0.8s</span>
+            <button id="reset-verdict-btn" type="button" class="font-mono text-label-sm text-on-surface underline underline-offset-4 hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">Check another URL</button>
+          </footer>
+        </article>
+
+      </section>
+
+      <!-- Minimal Recently Checked Row -->
+      <section aria-labelledby="recent-heading" class="flex flex-col gap-gutter-md pt-gutter-md border-t border-outline-variant">
+        <div class="flex items-baseline justify-between gap-gutter-md">
+          <h2 id="recent-heading" class="font-headline text-title-md text-on-surface">Recently Checked</h2>
+          <span class="font-mono text-label-sm text-on-surface-variant">Click to inspect</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+
+          <!-- Card 1 -->
+          <div role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" data-sample-url="promptcraft.studio" class="sample-card h-full p-gutter-md rounded-md bg-surface-container border border-outline-variant flex flex-col justify-between gap-gutter-sm cursor-pointer transition-colors duration-state-change hover:border-outline hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h3 data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">promptcraft.studio</h3>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface-variant tabular-nums shrink-0">92% AI</span>
+            </header>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Uniform Tailwind spacing, default icon set, and boilerplate hero copy.</p>
+          </div>
+
+          <!-- Card 2 -->
+          <div role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" data-sample-url="stripe.com" class="sample-card h-full p-gutter-md rounded-md bg-surface-container border border-outline-variant flex flex-col justify-between gap-gutter-sm cursor-pointer transition-colors duration-state-change hover:border-outline hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h3 data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">stripe.com</h3>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-tertiary tabular-nums shrink-0">8% AI · Human</span>
+            </header>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Custom WebGL gradients, bespoke SVG diagrams, and hand-tuned motion.</p>
+          </div>
+
+          <!-- Card 3 -->
+          <div role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" data-sample-url="v0.dev" class="sample-card h-full p-gutter-md rounded-md bg-surface-container border border-outline-variant flex flex-col justify-between gap-gutter-sm cursor-pointer transition-colors duration-state-change hover:border-outline hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h3 data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">v0.dev</h3>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface tabular-nums shrink-0">54% Both</span>
+            </header>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Hand-authored app shell paired with generated UI primitives.</p>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="w-full py-gutter-lg">
+      <div class="max-w-4xl mx-auto px-page-margin flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
+        <span class="font-mono text-label-sm text-on-surface-variant">check vibecode — Human, AI, or both?</span>
+        <span class="font-mono text-label-sm text-on-surface-variant">Public URLs only · No code stored</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var form = document.getElementById('analyzer-form');
+      var input = document.getElementById('url-input');
+      var errorEl = document.getElementById('url-error');
+      var verdictCard = document.getElementById('verdict-card');
+      var verdictDomain = document.getElementById('verdict-domain');
+      var verdictBadge = document.getElementById('verdict-badge');
+      var verdictSummary = document.getElementById('verdict-summary');
+      var verdictSignals = document.getElementById('verdict-signals');
+      var verdictTiming = document.getElementById('verdict-timing');
+      var resetBtn = document.getElementById('reset-verdict-btn');
+      var bookmarkBtn = document.getElementById('bookmark-btn');
+      var bookmarkIcon = document.getElementById('bookmark-icon');
+      var shareBtn = document.getElementById('share-btn');
+
+      var PRESETS = {
+        'linear.app': {
+          score: '11% AI · Human-Coded',
+          summary: 'Bespoke surface layering, custom keyboard-first command palette, and hand-authored motion.',
+          signals: [
+            '+ Custom CSS variables and non-standard cubic-bezier curves',
+            '+ Hand-crafted SVG iconography with consistent optical weight'
+          ],
+          time: '0.7s'
+        },
+        'v0.dev': {
+          score: '54% AI · Coded by Both',
+          summary: 'Hand-authored application shell paired with AI-assisted UI primitives and standard Tailwind tokens.',
+          signals: [
+            '+ High concentration of Radix + Tailwind utility class patterns',
+            '+ Custom editor chrome combined with generated preview blocks'
+          ],
+          time: '0.9s'
+        },
+        'stripe.com': {
+          score: '8% AI · Human-Coded',
+          summary: 'Custom WebGL gradients, bespoke SVG diagrams, and hand-tuned physics across interactive cards.',
+          signals: [
+            '+ Proprietary canvas shader pipeline and custom font metrics',
+            '+ Zero off-the-shelf UI kit signatures detected'
+          ],
+          time: '0.8s'
+        },
+        'promptcraft.studio': {
+          score: '92% AI · VibeCoded',
+          summary: 'Uniform Tailwind spacing, default icon set, and classic AI-generated landing page copy.',
+          signals: [
+            '+ Repeated 3-column icon-title-description card cadence',
+            '+ Boilerplate hero phrasing and default utility radii'
+          ],
+          time: '0.6s'
+        }
+      };
+
+      function normalizeDomain(raw) {
+        var cleaned = (raw || '').trim().toLowerCase();
+        cleaned = cleaned.replace(/^https?:\/\//, '').replace(/\/.*$/, '');
+        return cleaned;
+      }
+
+      function computeDeterministicVerdict(domain) {
+        if (PRESETS[domain]) return PRESETS[domain];
+        var hash = 0;
+        for (var i = 0; i < domain.length; i++) {
+          hash = (hash * 31 + domain.charCodeAt(i)) % 100;
+        }
+        var score = 15 + (hash % 78);
+        if (score >= 70) {
+          return {
+            score: score + '% AI · VibeCoded',
+            summary: 'Strong utility-first class repetition, uniform section cadence, and synthetic copy patterns.',
+            signals: [
+              '+ Consistent Tailwind-style spacing and standard component structure',
+              '+ Predictable hero-to-grid DOM hierarchy'
+            ],
+            time: '1.1s'
+          };
+        }
+        if (score >= 40) {
+          return {
+            score: score + '% AI · Coded by Both',
+            summary: 'Built with a mix of human-authored layout decisions and AI-generated UI blocks.',
+            signals: [
+              '+ Standard grid breakpoints paired with custom brand styling',
+              '+ Mix of original copy and off-the-shelf component patterns'
+            ],
+            time: '1.0s'
+          };
+        }
+        return {
+          score: score + '% AI · Human-Coded',
+          summary: 'Custom DOM structure, bespoke CSS tokens, and original visual assets.',
+          signals: [
+            '+ Unique layout proportions and custom inline SVG assets',
+            '+ Distinct typographic hierarchy outside common templates'
+          ],
+          time: '0.9s'
+        };
+      }
+
+      function showVerdict(rawUrl) {
+        var domain = normalizeDomain(rawUrl);
+        if (!domain || domain.indexOf('.') === -1) {
+          errorEl.hidden = false;
+          verdictCard.hidden = true;
+          input.setAttribute('aria-invalid', 'true');
+          return;
+        }
+        errorEl.hidden = true;
+        input.removeAttribute('aria-invalid');
+        input.value = domain;
+
+        var data = computeDeterministicVerdict(domain);
+        verdictDomain.textContent = domain;
+        verdictBadge.textContent = data.score;
+        verdictSummary.textContent = data.summary;
+        verdictTiming.textContent = 'Scanned in ' + data.time;
+
+        verdictSignals.innerHTML = '';
+        data.signals.forEach(function (sig) {
+          var li = document.createElement('li');
+          li.textContent = sig;
+          verdictSignals.appendChild(li);
+        });
+
+        verdictCard.hidden = false;
+        verdictCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        showVerdict(input.value);
+      });
+
+      document.querySelectorAll('.sample-chip, .sample-card').forEach(function (el) {
+        el.addEventListener('click', function () {
+          var target = el.getAttribute('data-sample-url');
+          if (target) showVerdict(target);
+        });
+        el.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            var target = el.getAttribute('data-sample-url');
+            if (target) {
+              e.preventDefault();
+              showVerdict(target);
+            }
+          }
+        });
+      });
+
+      resetBtn.addEventListener('click', function () {
+        verdictCard.hidden = true;
+        input.value = '';
+        input.focus();
+      });
+
+      bookmarkBtn.addEventListener('click', function () {
+        var pressed = bookmarkBtn.getAttribute('aria-pressed') === 'true';
+        bookmarkBtn.setAttribute('aria-pressed', pressed ? 'false' : 'true');
+        bookmarkIcon.style.fontVariationSettings = pressed ? "'FILL' 0" : "'FILL' 1";
+      });
+
+      shareBtn.addEventListener('click', function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(window.location.href).catch(function () {});
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>
